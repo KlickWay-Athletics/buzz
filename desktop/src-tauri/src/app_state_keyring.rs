@@ -13,7 +13,12 @@ pub(crate) fn keyring_service() -> &'static str {
             .get_or_init(|| dev_keyring_service(std::env::var("BUZZ_DEV_KEYRING_SERVICE").ok()))
             .as_str()
     } else {
-        "buzz-desktop"
+        // KlickWay Hive intentionally owns a separate production credential.
+        // Reusing Buzz's service couples access to the upstream app's macOS
+        // Keychain ACL and causes password loops after re-signing/rebranding.
+        // The legacy `buzz-desktop` item is left untouched for rollback; users
+        // restore the same identity once through Hive's existing import flow.
+        "klickway-hive"
     }
 }
 
@@ -54,6 +59,10 @@ mod tests {
         assert_eq!(
             migration_marker_name("buzz-desktop-dev.example", "identity.migrated"),
             "identity.buzz-desktop-dev.example.migrated"
+        );
+        assert_eq!(
+            migration_marker_name("klickway-hive", "identity.migrated"),
+            "identity.klickway-hive.migrated"
         );
     }
 }
