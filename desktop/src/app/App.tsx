@@ -68,9 +68,8 @@ import {
   listenForDeepLinks,
 } from "@/shared/deep-link";
 import { cn } from "@/shared/lib/cn";
-import { BuzzMark } from "@/shared/ui/buzz-logo/BuzzMark";
-import { FlappingBee } from "@/shared/ui/buzz-logo/FlappingBee";
-import { FuzzyLogo } from "@/shared/ui/buzz-logo/FuzzyLogo";
+import klickwayLogoLight from "@/assets/brand/klickway-secondary-logo.svg";
+import klickwayLogoDark from "@/assets/brand/klickway-secondary-logo-on-black.svg";
 import { StartupWindowDragRegion } from "@/shared/ui/StartupWindowDragRegion";
 
 const LOADING_TEXT = "Setting up your community...";
@@ -134,29 +133,28 @@ function useBootSplashHold(): BootSplashPhase {
   return phase;
 }
 
-// Animated Buzz mark for the loading gates. The static BuzzMark renders in
-// normal flow and sizes the box — it's plain SVG (no JS/SMIL), so it paints on
-// the very first frame even before scripting starts, avoiding a blank flash on
-// hard reload. The animated FuzzyLogo is layered on top and takes over once it
-// begins playing.
-function BeeLoader({
+function KlickWayLogo({
   ariaLabel,
   className,
-  tintClassName = "text-foreground",
 }: {
   ariaLabel: string;
   className?: string;
-  tintClassName?: string;
 }) {
   return (
-    <div className={cn("relative", tintClassName, className)}>
-      <BuzzMark className="block h-auto w-full" />
-      <FuzzyLogo
-        ariaLabel={ariaLabel}
-        className="absolute inset-0 h-full! w-full! [&>svg]:h-full [&>svg]:w-full [&>svg]:max-w-full"
-        fuzz
-        loop
-        loopRestSeconds={0}
+    <div
+      className={cn("relative", className)}
+      role="img"
+      aria-label={ariaLabel}
+    >
+      <img
+        alt=""
+        className="block h-auto w-full dark:hidden"
+        src={klickwayLogoLight}
+      />
+      <img
+        alt=""
+        className="hidden h-auto w-full dark:block"
+        src={klickwayLogoDark}
       />
     </div>
   );
@@ -176,7 +174,10 @@ function AppLoadingGate() {
       <StartupWindowDragRegion />
       <ThemeGrainientBackground />
       <span className="sr-only">{LOADING_TEXT}</span>
-      <FlappingBee className="relative z-10 h-auto w-28" />
+      <KlickWayLogo
+        ariaLabel="KlickWay Hive"
+        className="relative z-10 h-auto w-56"
+      />
     </div>
   );
 }
@@ -200,10 +201,9 @@ function CommunitySwitchGate() {
       <StartupWindowDragRegion />
       <span className="sr-only">Switching community…</span>
       {showSpinner ? (
-        <BeeLoader
+        <KlickWayLogo
           ariaLabel="Switching community…"
-          className="h-auto w-20"
-          tintClassName="text-muted-foreground"
+          className="h-auto w-28 opacity-70"
         />
       ) : null}
     </div>

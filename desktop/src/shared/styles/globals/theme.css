@@ -47,11 +47,17 @@
     --sidebar-accent-foreground: 234 16.02% 35.49%;
     --sidebar-border: 225 13.56% 76.86%;
     --sidebar-ring: 225 13.56% 76.86%;
-    /* Exact Buzz palette tokens; components consume these semantically. */
-    --buzz-gradient-light-top: #e6e6b6;
-    --buzz-gradient-light-bottom: #c4d0da;
-    --buzz-gradient-dark-top: #4a4616;
-    --buzz-gradient-dark-bottom: #0a1423;
+    /* KlickWay brand pack. Replace only these four values when the final
+       light/dark palette is approved; the upstream Buzz selectors remain
+       untouched to keep upgrades easy to merge. */
+    --klickway-gradient-light-top: #facfd2;
+    --klickway-gradient-light-bottom: #ccdceb;
+    --klickway-gradient-dark-top: #3a0b0f;
+    --klickway-gradient-dark-bottom: #071a2d;
+    --buzz-gradient-light-top: var(--klickway-gradient-light-top);
+    --buzz-gradient-light-bottom: var(--klickway-gradient-light-bottom);
+    --buzz-gradient-dark-top: var(--klickway-gradient-dark-top);
+    --buzz-gradient-dark-bottom: var(--klickway-gradient-dark-bottom);
     --buzz-content-dark: 0 0% 10.1960784314%;
     /* Hosted-community onboarding intentionally keeps this light palette in
        both app themes; semantic tokens keep component code color-agnostic. */
